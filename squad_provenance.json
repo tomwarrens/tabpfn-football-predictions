@@ -1,0 +1,151 @@
+{
+  "source": "en.wikipedia.org squad pages",
+  "license": "Wikipedia text, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+  "retrieved": "2026-06-27 10:01:46.014884",
+  "pages": [
+    {
+      "title": "2002 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2002,
+      "teams": 32,
+      "sha256": "75affbd66e21114a1ca669eda26525b8eb07facecc6df87fc885b5e42d9b03fa",
+      "file": "squad_html/2002_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2006 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2006,
+      "teams": 32,
+      "sha256": "b0aab76f0acb5e3b2d3294df0c445607245d096dd98211433d1bc3dca308c6b5",
+      "file": "squad_html/2006_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2010 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2010,
+      "teams": 32,
+      "sha256": "7a25ba73b0d189a20e5a6c71ca85ee38c97c81accdb2743b1cb4cca876269d76",
+      "file": "squad_html/2010_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2014 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2014,
+      "teams": 32,
+      "sha256": "38f19b18594646c839ab0a54e41216d12116c7430cddfc3cd53b2b74aa9b893f",
+      "file": "squad_html/2014_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2018 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2018,
+      "teams": 32,
+      "sha256": "5812891750b81e3ebc6c6bd64d69dac441385ef2a7cd4b444b302a45fd866d28",
+      "file": "squad_html/2018_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2022 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2022,
+      "teams": 32,
+      "sha256": "4aac1ef236f7da793602ebbaf0f56d77f8fd9598dcb92fed13fb6bfb1ddf3287",
+      "file": "squad_html/2022_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "2026 FIFA World Cup squads",
+      "tournament": "FIFA World Cup",
+      "year": 2026,
+      "teams": 48,
+      "sha256": "fcaa9459793dd997d38a1ddb7c8c91ed2f4175b621f4824aad200cd936ddcb42",
+      "file": "squad_html/2026_FIFA_World_Cup_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2004 squads",
+      "tournament": "UEFA Euro",
+      "year": 2004,
+      "teams": 16,
+      "sha256": "22172e6f6012d3c257a264e9823fba0c49702ea347cf6562c2d642f5ed9011a6",
+      "file": "squad_html/UEFA_Euro_2004_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2008 squads",
+      "tournament": "UEFA Euro",
+      "year": 2008,
+      "teams": 16,
+      "sha256": "2ba143d8cd3611bf60bae6c64295d7ecbc808bc11a8e5249cd4cc2ac2faaf5e0",
+      "file": "squad_html/UEFA_Euro_2008_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2012 squads",
+      "tournament": "UEFA Euro",
+      "year": 2012,
+      "teams": 16,
+      "sha256": "de4d1014e205d61f705b509d2b283abb5bd0d3474d31a369983306b0eb4e6cfd",
+      "file": "squad_html/UEFA_Euro_2012_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2016 squads",
+      "tournament": "UEFA Euro",
+      "year": 2016,
+      "teams": 24,
+      "sha256": "81e5c1370e09a63b95ffa15d1ad53ca54abf8a14d424c3ce594eef3c15e16530",
+      "file": "squad_html/UEFA_Euro_2016_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2020 squads",
+      "tournament": "UEFA Euro",
+      "year": 2021,
+      "teams": 24,
+      "sha256": "93b8ac7cb3ed6825e3d4d4577734b5bdca9aa3d78d04e0a6a202ed49098d5ae6",
+      "file": "squad_html/UEFA_Euro_2020_squads.html"
+    },
+    {
+      "title": "UEFA Euro 2024 squads",
+      "tournament": "UEFA Euro",
+      "year": 2024,
+      "teams": 24,
+      "sha256": "b05514fd7418b7ea590b33241ef6d15eab3b1ed92e8c79e422ec37478a5bfbcc",
+      "file": "squad_html/UEFA_Euro_2024_squads.html"
+    },
+    {
+      "title": "2015 Copa Am\u00e9rica squads",
+      "tournament": "Copa Am\u00e9rica",
+      "year": 2015,
+      "teams": 12,
+      "sha256": "f710d0a3e884b8a627e70d40095d99294df7bb378ba63689316a2ecd2063af2f",
+      "file": "squad_html/2015_Copa_Am_rica_squads.html"
+    },
+    {
+      "title": "Copa Am\u00e9rica Centenario squads",
+      "tournament": "Copa Am\u00e9rica",
+      "year": 2016,
+      "teams": 16,
+      "sha256": "120a92550e16f02d5e250a758006bef6d0a5a0aeb26ec68763b701c163f3b31e",
+      "file": "squad_html/Copa_Am_rica_Centenario_squads.html"
+    },
+    {
+      "title": "2019 Copa Am\u00e9rica squads",
+      "tournament": "Copa Am\u00e9rica",
+      "year": 2019,
+      "teams": 12,
+      "sha256": "478dbff9e4d168a0ea7d7ab6dbf21c22bbb27b689c237db1286bde43069fd879",
+      "file": "squad_html/2019_Copa_Am_rica_squads.html"
+    },
+    {
+      "title": "2021 Copa Am\u00e9rica squads",
+      "tournament": "Copa Am\u00e9rica",
+      "year": 2021,
+      "teams": 10,
+      "sha256": "b1523b8c51d3752e254e4067e90f5184756044490fbef35693ae1097acb5582d",
+      "file": "squad_html/2021_Copa_Am_rica_squads.html"
+    },
+    {
+      "title": "2024 Copa Am\u00e9rica squads",
+      "tournament": "Copa Am\u00e9rica",
+      "year": 2024,
+      "teams": 16,
+      "sha256": "154a038fa7798394285e13cd458cba5ce093166f93e304faa439a5a87df62f0d",
+      "file": "squad_html/2024_Copa_Am_rica_squads.html"
+    }
+  ]
+}

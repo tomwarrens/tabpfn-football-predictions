@@ -1,5 +1,25 @@
-results.csv
-predictions_2*.csv
+# caches / envs
 __pycache__/
 *.pyc
 .venv/
+.feats_cache.pkl
+
+# regenerable validation / experiment outputs
+validation_oof.csv
+validation_rounds_oof.csv
+exp_*_oof.csv
+
+# logs
+*.log
+
+# scratch files and results.csv backups
+scratch_*
+results.csv.bak_*
+
+# large scraper input (the derived squad_aggregates.csv is committed)
+squad_html/
+
+# local session config, unrelated drafts, organizer brief
+.claude/settings.local.json
+post-work/
+tabpfn_challenge.pdf

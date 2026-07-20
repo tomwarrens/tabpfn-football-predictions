@@ -1,0 +1,194 @@
+{
+  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+  "retrieved_at": "2026-07-13T09:06:46.403000116",
+  "data_sha256": "b74594e77329d7b4d2697bc450a546e737f294fc604da2008930394e75537705",
+  "rows": 49507,
+  "latest_date": "2026-07-15",
+  "git_commit": "8ff96375b4410eee9ea3b708d43a797654e76667",
+  "blend": {
+    "method": "submitted = w_model * TabPFN + (1 - w_model) * market, renormalized",
+    "w_model": 1.0,
+    "market_type": "n/a (pure model; market weighted 0)",
+    "model_file": "predictions_20260713.model.csv",
+    "rationale": "Pure model (w_model=1.0). 28-game backtest on this tournament's played knockout rounds (R32/R16/QF): routed TabPFN mean 90-min log-loss 0.8226 beat the de-vigged market (retail consensus 0.8456, scraped closing US lines 0.8308) and the rival model NEXUS/fundamental.tech (0.8737). Log-loss rose monotonically with any market weight; ex-post optimum was w_model=1.0. Two independent market series agreed (mean per-probability gap 0.009). NEXUS independently favors Argentina over the market's England lean, corroborating our model. Market blend rejected for the semifinal bracket. Caveat: N=28; paired 95% CI for (market-model) ~ [-0.03, +0.08] crosses zero, so suggestive not conclusive.",
+    "market_books": {
+      "France vs Spain": [
+        {
+          "name": "Pinnacle",
+          "type": "sharp",
+          "format": "decimal",
+          "home": null,
+          "draw": null,
+          "away": null,
+          "source": ""
+        },
+        {
+          "name": "Betfair Exchange",
+          "type": "sharp",
+          "format": "decimal",
+          "home": null,
+          "draw": null,
+          "away": null,
+          "source": ""
+        },
+        {
+          "name": "DraftKings",
+          "type": "retail",
+          "format": "american",
+          "home": 135,
+          "draw": 220,
+          "away": 220,
+          "source": "https://news.bet365.com/en-gb/article/france-v-spain-world-cup-betting-odds/2026071021300384511"
+        },
+        {
+          "name": "FanDuel",
+          "type": "retail",
+          "format": "american",
+          "home": 130,
+          "draw": 220,
+          "away": 220,
+          "source": "https://www.si.com/betting/france-vs-spain-opening-odds-for-world-cup-semifinals-01kx6wsngfdv"
+        }
+      ],
+      "England vs Argentina": [
+        {
+          "name": "Pinnacle",
+          "type": "sharp",
+          "format": "decimal",
+          "home": null,
+          "draw": null,
+          "away": null,
+          "source": ""
+        },
+        {
+          "name": "Betfair Exchange",
+          "type": "sharp",
+          "format": "decimal",
+          "home": null,
+          "draw": null,
+          "away": null,
+          "source": ""
+        },
+        {
+          "name": "DraftKings",
+          "type": "retail",
+          "format": "american",
+          "home": 155,
+          "draw": 200,
+          "away": 205,
+          "source": "https://dknetwork.draftkings.com/2026/07/12/world-cup-2026-argentina-vs-england-opening-odds-2/"
+        },
+        {
+          "name": "FanDuel",
+          "type": "retail",
+          "format": "american",
+          "home": 160,
+          "draw": 190,
+          "away": 210,
+          "source": "https://www.sportsbettingdime.com/news/soccer/england-vs-argentina-odds-opening-lines-world-cup-semifinal/"
+        }
+      ]
+    },
+    "per_fixture": {
+      "France vs Spain": {
+        "model": [
+          0.3055,
+          0.3182,
+          0.3763
+        ],
+        "sharp": null,
+        "retail": [
+          0.4077,
+          0.2962,
+          0.2962
+        ],
+        "market_used": "retail",
+        "market_used_prob": [
+          0.4077,
+          0.2962,
+          0.2962
+        ],
+        "blended": [
+          0.3055,
+          0.3182,
+          0.3763
+        ]
+      },
+      "England vs Argentina": {
+        "model": [
+          0.3081,
+          0.3252,
+          0.3667
+        ],
+        "sharp": null,
+        "retail": [
+          0.3689,
+          0.3221,
+          0.3089
+        ],
+        "market_used": "retail",
+        "market_used_prob": [
+          0.3689,
+          0.3221,
+          0.3089
+        ],
+        "blended": [
+          0.3081,
+          0.3252,
+          0.3667
+        ]
+      }
+    },
+    "backtest": {
+      "games": 28,
+      "metric": "mean 90-min multiclass log-loss",
+      "our_tabpfn": 0.8226,
+      "market_retail_consensus": 0.8456,
+      "market_closing_scraped": 0.8308,
+      "nexus_model": 0.8737,
+      "uniform_ln3": 1.0986,
+      "optimal_w_model": 1.0,
+      "sources": [
+        "fundamental.tech /api/forecast?year=2026 (per-game model + de-vigged market)",
+        "scraped closing US 3-way lines (ESPN/FanDuel/DraftKings, agent-compiled)"
+      ]
+    },
+    "market_snapshot_semifinals": {
+      "note": "de-vigged 90-min 1x2 at submission time (2026-07-14); recorded for the record, not used",
+      "France vs Spain": {
+        "retail": [
+          0.4077,
+          0.2962,
+          0.2962
+        ],
+        "nexus_24book": [
+          0.4156,
+          0.2935,
+          0.2909
+        ],
+        "betexplorer_avg": [
+          0.395,
+          0.302,
+          0.303
+        ]
+      },
+      "England vs Argentina": {
+        "retail": [
+          0.3689,
+          0.3221,
+          0.3089
+        ],
+        "nexus_19book": [
+          0.3715,
+          0.3055,
+          0.323
+        ],
+        "betexplorer_avg": [
+          0.359,
+          0.323,
+          0.319
+        ]
+      }
+    }
+  }
+}

@@ -4,8 +4,13 @@ import os
 import pandas as pd
 import numpy as np
 from collections import defaultdict
-from sklearn.metrics import accuracy_score, log_loss
-from tabpfn_client import TabPFNClassifier
+from sklearn.metrics import accuracy_score
+from tabpfn import TabPFNClassifier
+
+from gates import clip_normalize, validate_submission, write_provenance
+from features_h2h import add_recent_h2h, RECENT_H2H_FEATURES
+from features_group import CONFED_FEATURES, add_confed_matchup
+from ninety import relabel_90min
 
 TODAY = pd.Timestamp.now().normalize()
 TRAIN_START = pd.Timestamp("2014-01-01")
@@ -24,6 +29,13 @@ FEATURES = [
     "h2h_n", "h2h_home_winrate", "h2h_draw_rate", "h2h_gd",
     "neutral", "importance",
 ]
+
+LABELS = ["home_win", "draw", "away_win"]
+# Validated model inputs: base features + recent head-to-head (see .claude/docs/validation-findings.md).
+MODEL_FEATURES = FEATURES + RECENT_H2H_FEATURES
+# Confed-aware variant: adds the confederation matchup, used only on inter-confederation fixtures
+# (routing in predict_per_team; validated in exp_confed.py).
+CONFED_MODEL_FEATURES = MODEL_FEATURES + CONFED_FEATURES
 
 
 def importance(t):
@@ -137,17 +149,50 @@ def build_features(df):
     return df.join(pd.DataFrame(rows, index=df.index))
 
 
-def train(pool):
-    """Fit TabPFN on the feature matrix; ignore_pretraining_limits allows >1000 rows."""
-    clf = TabPFNClassifier(ignore_pretraining_limits=True, random_state=42)
-    clf.fit(pool[FEATURES].values, pool["outcome"].values)
-    return clf
+def predict_per_team(train_pool, fixtures):
+    """Predict each fixture with a TabPFN fit on its own per_team context (the validated scheme):
+    the fixture's two teams' prior matches plus a capped recent general pool. Fixtures sharing a
+    context are fit once. n_estimators=8 matches the validation harness.
+
+    Routing on the confederation matchup: a base model (MODEL_FEATURES) and a confed-aware model
+    (+ confederation matchup) are fit on each context; inter-confederation fixtures use the
+    confed-aware model, all others use base. The matchup helps across confederations and mildly
+    hurts within one, so routing takes the gain without the downside (exp_confed.py). Unmapped
+    teams fall back to base. Returns probabilities in LABELS column order, aligned to fixtures.index."""
+    from context import per_team  # lazy: context imports FEATURES from this module
+    groups = {}
+    for idx, fx in fixtures.iterrows():
+        _, sig = per_team(train_pool, fx, MAX_TRAIN)
+        groups.setdefault(sig, []).append(idx)
+
+    proba = pd.DataFrame(0.0, index=fixtures.index, columns=LABELS)
+    for idxs in groups.values():
+        ctx, _ = per_team(train_pool, fixtures.loc[idxs[0]], MAX_TRAIN)
+        sub = fixtures.loc[idxs]
+        inter = sub["same_confed"].fillna(1.0).eq(0.0).to_numpy()   # unmapped -> intra -> base
+
+        def fit_predict(features):
+            clf = TabPFNClassifier(ignore_pretraining_limits=True, device="auto",
+                                   random_state=42, n_estimators=8)
+            clf.fit(ctx[list(features)].values, ctx["outcome"].values)
+            order = {c: k for k, c in enumerate(clf.classes_)}
+            return clf.predict_proba(sub[list(features)].values), order
+
+        Pb, ob = fit_predict(MODEL_FEATURES)
+        Pc, oc = fit_predict(CONFED_MODEL_FEATURES) if inter.any() else (None, None)
+        for j, idx in enumerate(idxs):
+            P, order = (Pc[j], oc) if inter[j] else (Pb[j], ob)
+            for c in LABELS:
+                proba.at[idx, c] = float(P[order[c]])
+    return proba
 
 
 def main():
     """Backtest on the previous calendar month, then predict all upcoming fixtures."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Re-download dataset from source")
+    parser.add_argument("--no-backtest", action="store_true",
+                        help="Skip the previous-month backtest and predict upcoming fixtures only")
     args = parser.parse_args()
 
     df = load_data(refresh=args.refresh)
@@ -155,35 +200,49 @@ def main():
     print(f"Latest game in dataset: {latest_date.date()}")
     print(f"Data freshness: {pd.Timestamp.now() - latest_date}")
 
-    feats = build_features(df)
-    played = feats[feats["outcome"].notna() & (feats["date"] >= TRAIN_START)]
-    future = feats[feats["home_score"].isna() & (feats["date"] > TODAY)].sort_values("date")
+    feats = add_confed_matchup(add_recent_h2h(build_features(df)))
+    # Score is 90-minute only: relabel extra-time knockouts (win/loss -> draw) so the in-context
+    # pool learns the target the competition scores. Features stay ET-based (see ninety.py).
+    feats = relabel_90min(feats)
+    pool = feats[feats["outcome"].notna()]          # all played history feeds the per_team context
+    future = feats[feats["home_score"].isna() & (feats["date"] >= TODAY)].sort_values("date")
 
-    month = (TODAY.to_period("M") - 1)
-    test = played[(played["date"] >= month.start_time) & (played["date"] < (month + 1).start_time)]
-    if len(test):
-        clf = train(played[played["date"] < month.start_time].tail(MAX_TRAIN))
-        proba = clf.predict_proba(test[FEATURES].values)
-        pred = clf.classes_[proba.argmax(1)]
-        print(f"\nBacktest {month} ({len(test)} matches): "
-              f"accuracy {accuracy_score(test['outcome'], pred):.0%}, "
-              f"log-loss {log_loss(test['outcome'], proba, labels=clf.classes_):.3f}")
+    if not args.no_backtest:
+        month = (TODAY.to_period("M") - 1)
+        test = pool[(pool["date"] >= month.start_time) & (pool["date"] < (month + 1).start_time)]
+        if len(test):
+            proba = predict_per_team(pool[pool["date"] < month.start_time], test)
+            acc = accuracy_score(test["outcome"], proba[LABELS].idxmax(axis=1))
+            # log-loss with columns aligned to LABELS by hand (sklearn silently reorders to lexicographic)
+            P = np.clip(proba[LABELS].to_numpy(), 1e-15, 1 - 1e-15)
+            P = P / P.sum(1, keepdims=True)
+            yi = test["outcome"].map(LABELS.index).to_numpy()
+            ll = float(-np.log(P[np.arange(len(P)), yi]).mean())
+            print(f"\nBacktest {month} ({len(test)} matches): accuracy {acc:.0%}, log-loss {ll:.3f}")
 
-    clf = train(played.tail(MAX_TRAIN))
-    proba = clf.predict_proba(future[FEATURES].values)
-    cols = {c: proba[:, i] for i, c in enumerate(clf.classes_)}
+    if future.empty:
+        print("\nNo upcoming fixtures to predict.")
+        return
 
+    proba = predict_per_team(pool, future)
     out = future[["date", "home_team", "away_team"]].copy()
-    out["predicted"] = clf.classes_[proba.argmax(1)]
-    out["p_home_win"] = cols["home_win"]
-    out["p_draw"] = cols["draw"]
-    out["p_away_win"] = cols["away_win"]
+    out["predicted"] = proba[LABELS].idxmax(axis=1)
+    out["p_home_win"] = proba["home_win"]
+    out["p_draw"] = proba["draw"]
+    out["p_away_win"] = proba["away_win"]
+
+    # Enforce the platform's rules (strict 0 < p < 1, rows sum to 1) and fail closed.
+    out = clip_normalize(out)
+    problems = validate_submission(out)
+    if problems:
+        raise SystemExit("submission failed validation: " + "; ".join(problems))
 
     today_str = pd.Timestamp.now().strftime("%Y%m%d")
     filename = f"predictions_{today_str}.csv"
     out.to_csv(filename, index=False)
+    write_provenance(DATA, RAW_URL, f"predictions_{today_str}.provenance.json")
 
-    print(f"\n{len(out)} fixture predictions -> {filename}\n")
+    print(f"\n{len(out)} fixture predictions -> {filename} (validated, provenance written)\n")
     for r in out.itertuples():
         print(f"  {r.date.date()}  {r.home_team:>20} vs {r.away_team:<20}  "
               f"-> {r.predicted:<9}  H {r.p_home_win:4.0%} | D {r.p_draw:4.0%} | A {r.p_away_win:4.0%}")

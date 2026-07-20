@@ -1,0 +1,8 @@
+{
+  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+  "retrieved_at": "2026-07-08T15:29:50.032000065",
+  "data_sha256": "cf83cc618eea5e86fe816d2a517f3d11b660323edf588e30294096f773448f59",
+  "rows": 49505,
+  "latest_date": "2026-07-11",
+  "git_commit": "8ff96375b4410eee9ea3b708d43a797654e76667"
+}

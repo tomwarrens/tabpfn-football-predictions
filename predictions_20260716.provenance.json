@@ -1,0 +1,39 @@
+{
+  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+  "retrieved_at": "2026-07-16T07:04:05.479000092",
+  "data_sha256": "806f6341dd45e5baaa5b809999d3883990e23baf1bf8081dbf009f24319f1f05",
+  "rows": 49507,
+  "latest_date": "2026-07-15",
+  "git_commit": "8ff96375b4410eee9ea3b708d43a797654e76667",
+  "method": {
+    "model": "production routed TabPFN (per_team context, confed routing, n_estimators=8, random_state=42), pure (no market blend)",
+    "raw_prediction_France_home": {
+      "p_home_win_France": 0.4165,
+      "p_draw": 0.3203,
+      "p_away_win_England": 0.2633
+    },
+    "adjustment": "third-place draw-deflation: multiply the draw cell by lambda then renormalize (log-odds shift on the draw class; home/away kept in the model's ratio)",
+    "lambda": 0.4,
+    "submitted_France_home": {
+      "p_home_win_France": 0.5155,
+      "p_draw": 0.1586,
+      "p_away_win_England": 0.3259
+    },
+    "rationale": "Third-place playoffs are near-decisive at 90 minutes: 1/20 historical thirds drew (World Cup 0/7, Copa 1/5, Confederations Cup 0/8), vs the model's ~0.285 mean draw on those games and ~0.24-0.27 for ordinary knockouts. Consolation games are open/low-stakes, an effect the Elo/form features do not encode. Shrinking the 1/20 rate toward a 0.28 prior gives a target draw ~0.13 (pooled) to ~0.17 (WC-only); lambda=0.40 lands the draw at 0.159. Leave-one-out over the 20 thirds: pooled 90-min log-loss 0.950 (raw) -> 0.841 (honest LOO), 19/20 games improve. Magnitude chosen by expected loss under a believed true draw of 0.13-0.16 (optimal lambda 0.25-0.40, flat), NOT the in-sample optimum lambda=0.13 (draw 0.05) which overfits the unshrunk rate and takes a -3.3 hit on the one draw.",
+    "cross_check_France_home": {
+      "nexus": {
+        "p_home_win_France": 0.4167,
+        "p_draw": 0.2533,
+        "p_away_win_England": 0.3299
+      },
+      "market_20_books": {
+        "p_home_win_France": 0.452,
+        "p_draw": 0.2696,
+        "p_away_win_England": 0.2784
+      },
+      "note": "Direction unanimous (France favored). Win split matches the market (ours 61:39 France:England vs market 62:38). Both independent sources sit below our RAW draw (0.32), confirming the deflation direction; we end up below them (0.159) by design, the third-place base rate they do not price. Our France 0.516 equals the market's own 62:38 split applied to a 0.16 draw, not extra bullishness."
+    },
+    "caveats": "N=20 (WC n=7); paired LOO 95% CI [-0.26,+0.30] crosses zero (one draw dominates variance). Cannot prove the market fails to price the dead-rubber effect; if the true draw is ~0.25 we give a little back on a draw.",
+    "standings_context": "Submitted while #2 (0.834) behind dominik_scheuer (0.824), salem 3rd (0.839). Third-place bracket submits before the final."
+  }
+}

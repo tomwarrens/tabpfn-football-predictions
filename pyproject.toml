@@ -1,0 +1,29 @@
+[project]
+name = "tabpfn-football-predictions"
+version = "0.1.0"
+description = "TabPFN forecasts for the Prior Labs World Cup game-outcome competition"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "tabpfn==8.0.8",
+    "torch",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "scipy",
+    "matplotlib",
+    "lxml>=6.1.1",
+    "catboost>=1.2.10",
+    "lightgbm>=4.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.uv]
+# Application repo, not an installable library: don't build/install the root.
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

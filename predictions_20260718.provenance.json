@@ -1,0 +1,40 @@
+{
+  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+  "retrieved_at": "2026-07-16T07:04:05.479000092",
+  "data_sha256": "806f6341dd45e5baaa5b809999d3883990e23baf1bf8081dbf009f24319f1f05",
+  "rows": 49507,
+  "latest_date": "2026-07-15",
+  "git_commit": "8ff96375b4410eee9ea3b708d43a797654e76667",
+  "method": {
+    "game": "2026 FIFA World Cup FINAL, Spain (home) vs Argentina (away), 2026-07-19, neutral venue (MetLife, East Rutherford)",
+    "model": "production routed TabPFN (per_team context, confed routing, n_estimators=8, random_state=42), pure (no market blend)",
+    "adjustment": "NONE. No draw-deflation: this is a real final, not a dead rubber. WC finals are frequently level at 90 min (2006, 2010, 2014, 2022 all went past 90), so the model's elevated draw is correct here and matches the market.",
+    "raw_prediction_Spain_home": {
+      "p_home_win_Spain": 0.4307,
+      "p_draw": 0.3137,
+      "p_away_win_Argentina": 0.2557
+    },
+    "submitted_Spain_home": {
+      "p_home_win_Spain": 0.4307,
+      "p_draw": 0.3137,
+      "p_away_win_Argentina": 0.2557
+    },
+    "cross_check": {
+      "nexus": {
+        "p_home_win_Spain": 0.4178,
+        "p_draw": 0.2555,
+        "p_away_win_Argentina": 0.3267
+      },
+      "market_20_books": {
+        "p_home_win_Spain": 0.4203,
+        "p_draw": 0.3147,
+        "p_away_win_Argentina": 0.265
+      },
+      "note": "Our pure model sits on the market consensus (Spain ~0.42 / draw ~0.31 / Argentina ~0.26, all within ~1pp). NEXUS is the outlier: it likes Argentina more (0.327) and the draw less (0.256). The 20-book market prices Argentina at 0.265, siding with us, not NEXUS. Per the market-blend backtest (pure TabPFN beat market and NEXUS on 2026 KO), we do not chase either. Argentina's heavier load (two extra-time knockouts, one fewer rest day than Spain) further backs our lower Argentina number over NEXUS's."
+    },
+    "team_news": "Both field best available XIs (final, no rotation). No suspensions either side. Spain: only confirmed out is depth attacker Yeremy Pino (shoulder); Lamine Yamal (thigh knock in the semi) is the sole real doubt but expected to start; Pedro Porro expected available. Argentina: Messi fit and starting; Romero fit; Paredes a mild doubt but likely to feature. Confirmed team sheets land ~1h before kickoff, after our ~8h-before deadline, so submitted with Yamal listed to play (as the market prices him).",
+    "rationale": "Default to the pure model. It got us to the frontier, it beat the market and NEXUS out-of-sample on this tournament's knockouts (both semis included), and here it already equals the market consensus, so there is no blend to make. The high draw (0.31) is retained deliberately: unlike the third-place dead rubber, WC finals draw often at 90 min, and the market agrees at 0.315.",
+    "caveats": "Single high-variance game. Main live risk is a late Yamal scratch (would nudge Spain down), unknowable before our deadline; the market currently prices him in and our number tracks the market. NEXUS's Argentina lean beat us in the ENG-ARG semi (n=1), but the books do not corroborate it here.",
+    "standings_context": "Submitted while #2 (0.834) behind dominik_scheuer (0.824), salem 3rd (0.839). This final moves all three."
+  }
+}
